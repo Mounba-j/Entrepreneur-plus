@@ -32,7 +32,7 @@ class _ObjectifsPageState extends State<ObjectifsPage> {
             },
             itemBuilder: (BuildContext context) => [
               PopupMenuItem(value: 'Tous', child: Text('Tous les objectifs')),
-              PopupMenuItem(value: 'Accomplis', child: Text('Accomplis')),
+              PopupMenuItem(value: 'Accomplis', child: Text('Accomplis')), 
               PopupMenuItem(value: 'En cours', child: Text('En cours')),
             ],
             icon: Icon(Icons.filter_list),
@@ -51,6 +51,9 @@ class _ObjectifsPageState extends State<ObjectifsPage> {
     Stream<QuerySnapshot> objectifsStream;
 
     switch (_selectedFilter) {
+      case 'Tous':
+        objectifsStream = _firebaseService.getObjectifs();
+        break;
       case 'Accomplis':
         objectifsStream = _firebaseService.getObjectifsByStatus(true);
         break;
@@ -77,7 +80,7 @@ class _ObjectifsPageState extends State<ObjectifsPage> {
         }
 
         return ListView.builder(
-          itemCount: snapshot.data!.docs.length,
+          itemCount: snapshot.data?.docs.length,
           itemBuilder: (context, index) {
             DocumentSnapshot doc = snapshot.data!.docs[index];
             Map<String, dynamic> data = doc.data() as Map<String, dynamic>;
